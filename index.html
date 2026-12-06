@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAMA BNDE – Télécharger l'application</title>
+<meta name="description" content="Téléchargez SAMA BNDE, l'application mobile de la BNDE, sur Google Play et l'App Store.">
+<meta property="og:title" content="SAMA BNDE, la BNDE dans votre poche">
+<meta property="og:description" content="Téléchargez gratuitement SAMA BNDE sur Google Play et l'App Store.">
+<meta property="og:image" content="img/logo_sur_bleu.png">
+<meta name="theme-color" content="#003057">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bleu:#003057;      /* Pantone 540 C */
+    --orange:#C1531B;    /* Pantone 167 C */
+    --bleu2:#00567D;     /* Pantone 308 C */
+    --orange2:#E47E3D;   /* Pantone 7577 C */
+    --texte:#2F4A68;
+    --peche:#FBEDE4;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#EEF1F5}
+  body{font-family:Jost,Futura,"Century Gothic",Arial,sans-serif;color:var(--texte);max-width:440px;margin:0 auto;
+       background:#fff url(img/fond_clair.png) repeat;background-size:450px auto;min-height:100vh;min-height:100dvh;
+       display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,48,87,.12);overflow-x:hidden}
+  a{color:inherit}
+
+  /* En-tête */
+  header{position:relative;height:178px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+         background:var(--bleu) url(img/fond_bleu.png) repeat;background-size:450px auto;animation:filigrane 60s linear infinite}
+  @keyframes filigrane{to{background-position:450px -300px}}
+  /* Bandes du E */
+  .bandes{position:absolute;left:0;top:50%;height:150px;margin-top:-75px;transform:translateX(-110%);animation:glisse .9s .15s var(--ease) forwards}
+  .bandes img{display:block;height:100%;width:auto}
+  @keyframes glisse{to{transform:translateX(0)}}
+  .logo{position:relative;width:min(220px,56vw);height:auto;opacity:0;transform:scale(.85);animation:apparait .8s .55s var(--ease) forwards}
+  @keyframes apparait{60%{opacity:1;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+
+  main{flex:1;width:100%;padding:0 0 10px;overflow-x:hidden;overflow-x:clip}
+  .entree{opacity:0;transform:translateY(14px);animation:monte .7s var(--ease) forwards}
+  @keyframes monte{to{opacity:1;transform:none}}
+
+  /* Onglet de titre */
+  .onglet{display:inline-block;background:var(--bleu);color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+          font-size:15px;padding:12px 26px 12px 24px;border-radius:0 0 22px 0;margin-top:18px;
+          transform:translateX(-105%);animation:glisse .7s .8s var(--ease) forwards}
+  .contenu{padding:16px 24px 0}
+  h1{color:var(--bleu);font-size:27px;line-height:1.18;font-weight:700}
+  h1 .ligne2{display:block;color:var(--orange)}
+  p.intro{margin-top:8px;font-size:16px;line-height:1.55}
+  .sous-titre{margin-top:22px;color:var(--orange);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* Badges */
+  .badges{display:flex;gap:10px;margin-top:10px}
+  .badge{position:relative;display:block;border-radius:10px;overflow:hidden;opacity:0;transform:translateY(18px) scale(.92);
+         animation:rebond .75s var(--ease) forwards;transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
+  .badge:nth-child(1){animation-delay:1.25s}
+  .badge:nth-child(2){animation-delay:1.4s}
+  @keyframes rebond{70%{opacity:1;transform:translateY(-3px) scale(1.02)}to{opacity:1;transform:none}}
+  .badge{flex:1 1 0}
+  .badge img{display:block;width:100%;height:auto}
+  .badge::after{content:"";position:absolute;inset:0;width:45%;left:-60%;transform:skewX(-20deg);
+                background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:reflet 4.5s 2.4s ease-in-out infinite}
+  .badge:nth-child(2)::after{animation-delay:2.9s}
+  @keyframes reflet{0%{left:-60%}22%,100%{left:130%}}
+  .badge:active{transform:scale(.96)}
+  .badge.recommande{box-shadow:0 0 0 3px var(--orange)}
+  #lienPlay.recommande{animation:rebond .75s 1.25s var(--ease) forwards, pulse 2.2s 2.3s ease-in-out infinite}
+  #lienApple.recommande{animation:rebond .75s 1.4s var(--ease) forwards, pulse 2.2s 2.3s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--orange)}50%{box-shadow:0 0 0 7px rgba(193,83,27,.25)}}
+  .badges.attenue .badge:not(.recommande){filter:opacity(.55)}
+  .conseil{min-height:20px;margin-top:8px;font-size:13.5px;color:var(--bleu);font-weight:500;opacity:0;animation:monte .6s 1.9s var(--ease) forwards}
+
+  /* Étapes */
+  .etapes{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:10px}
+  .etapes li{display:flex;align-items:center;gap:12px;font-size:15.5px;color:var(--bleu);font-weight:500;line-height:1.35;
+             opacity:0;transform:translateX(-14px);animation:monte .6s var(--ease) forwards}
+  .etapes li:nth-child(1){animation-delay:1.9s}
+  .etapes li:nth-child(2){animation-delay:2.1s}
+  .etapes li:nth-child(3){animation-delay:2.3s}
+  .etapes li span{flex:0 0 36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--bleu);color:#fff;
+                  font-weight:700;font-size:17px;border-radius:0 0 14px 0}
+  .etapes li:nth-child(2) span{background:var(--orange)}
+  .etapes li:nth-child(3) span{background:var(--bleu2)}
+
+  .aide{margin-top:20px;background:var(--peche);border-left:4px solid var(--orange);padding:12px 16px;font-size:14px;line-height:1.5;color:var(--bleu)}
+
+  /* Pied de page */
+  footer{text-align:center;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+  .signature{display:inline-flex;align-items:center;gap:10px;color:var(--orange);font-weight:700;font-style:italic;letter-spacing:.03em;font-size:13px;text-transform:uppercase}
+  .mentions{margin-top:6px;font-size:11px;color:#6B7F96}
+
+  /* Écran d'ouverture */
+  html.intro main, html.intro header, html.intro footer,
+  html.intro main *, html.intro header *, html.intro footer *{animation-play-state:paused!important}
+  html.intro body{overflow:hidden}
+  #intro{position:fixed;top:0;bottom:0;left:0;right:0;width:100%;max-width:440px;margin:0 auto;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+         --W:min(270px,70vw)}
+  #intro::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bleu) url(img/fond_bleu.png) repeat;background-size:450px auto;
+                 animation:filigrane 40s linear infinite;transition:opacity .7s ease .25s}
+  /* Sortie */
+  #intro.sortie{pointer-events:none}
+  #intro.sortie::before{opacity:0}
+  #intro.sortie .m-accroche{animation:efface .25s ease forwards}
+  @keyframes efface{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}
+  .marque{position:relative;width:var(--W);height:calc(var(--W) / 3);transform-origin:50% 50%;
+          transition:transform .95s cubic-bezier(.65,0,.25,1)}
+  .m-icone{position:absolute;left:0;top:0;width:calc(var(--W) * 201 / 600);height:100%;z-index:2;
+           transform:translateX(calc(var(--W) / 3));animation:decale .9s 2.05s cubic-bezier(.65,0,.25,1) forwards}
+  @keyframes decale{to{transform:translateX(0)}}
+  .m-disque{position:absolute;left:50%;top:50%;width:calc(var(--W) * .62);aspect-ratio:1;border-radius:50%;
+            translate:-50% -50%;background:var(--orange) url(img/fond_orange.png) repeat;background-size:300px auto;
+            box-shadow:0 10px 40px rgba(0,0,0,.25);transform:scale(0);
+            animation:disque 2.6s .15s cubic-bezier(.2,.8,.2,1) forwards, tourne 9s linear infinite}
+  @keyframes disque{0%{transform:scale(0)}28%{transform:scale(1.08)}36%{transform:scale(1)}72%{transform:scale(1);opacity:1}100%{transform:scale(.55);opacity:0}}
+  @keyframes tourne{to{background-position:300px 200px}}
+  .m-onde{position:absolute;left:50%;top:50%;width:calc(var(--W) * .62);aspect-ratio:1;border-radius:50%;translate:-50% -50%;
+          border:3px solid var(--orange2);opacity:0;animation:onde 1.1s 1.95s ease-out forwards}
+  @keyframes onde{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.1)}}
+  .m-icone > img{position:relative;display:block;width:100%;height:auto;opacity:0;transform:scale(.2) rotate(-12deg);
+               animation:pop .8s .75s cubic-bezier(.3,1.5,.5,1) forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .m-texte{position:absolute;top:0;left:calc(100% + var(--W) * 34 / 600);width:calc(var(--W) * 365 / 600);height:100%;overflow:hidden}
+  .m-texte img{display:block;width:100%;height:auto;transform:translateX(-112%);animation:sort 1s 2.15s cubic-bezier(.3,.7,.2,1) forwards}
+  @keyframes sort{to{transform:none}}
+  .m-accroche{margin-top:26px;color:#fff;font-weight:500;font-size:17px;letter-spacing:.02em;opacity:0;transform:translateY(10px);
+              animation:monte .7s 3s var(--ease) forwards}
+  .m-accroche b{color:var(--orange2);font-weight:700}
+
+  @media (prefers-reduced-motion:reduce){
+    #intro{display:none}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .bandes,.onglet,.logo,.entree,.badge,.etapes li,.conseil{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+<script>
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('intro');
+</script>
+<div id="intro" aria-hidden="true">
+  <div class="marque">
+    <div class="m-icone">
+      <span class="m-disque"></span><span class="m-onde"></span>
+      <img src="img/logo_icone.png" alt="">
+      <div class="m-texte"><img src="img/logo_texte.png" alt=""></div>
+    </div>
+  </div>
+  <div class="m-accroche">La BNDE <b>dans votre poche</b></div></div>
+<header>
+  <div class="bandes" aria-hidden="true"><img src="img/bandes_e.png" alt=""></div>
+  <img class="logo" src="img/logo_sur_bleu.png" alt="SAMA BNDE">
+</header>
+
+<main>
+  <div class="onglet">Téléchargez l'application</div>
+  <div class="contenu">
+    <h1 class="entree" style="animation-delay:.95s">SAMA BNDE,<span class="ligne2">la BNDE dans votre poche</span></h1>
+    <p class="intro entree" style="animation-delay:1.08s">Gérez vos opérations bancaires depuis votre téléphone. SAMA BNDE est disponible gratuitement sur Google Play et sur l'App Store.</p>
+
+    <div class="sous-titre entree" style="animation-delay:1.15s">Disponible sur</div>
+    <div class="badges" id="badges">
+      <a class="badge" id="lienPlay" href="https://play.google.com/store/apps/details?id=com.samabnde.app" rel="noopener">
+        <img src="img/badgePlay.png" alt="Disponible sur Google Play"></a>
+      <a class="badge" id="lienApple" href="https://apps.apple.com/sn/app/sama-bnde/id6746454987" rel="noopener">
+        <img src="img/badgeApple.png" alt="Disponible sur l'App Store"></a>
+    </div>
+    <div class="conseil" id="conseil" role="status"></div>
+
+    <div class="sous-titre entree" style="animation-delay:1.8s">En 3 étapes</div>
+    <ol class="etapes">
+      <li><span>1</span>Touchez le badge correspondant à votre téléphone</li>
+      <li><span>2</span>Installez SAMA BNDE gratuitement</li>
+      <li><span>3</span>Ouvrez l'application et laissez-vous guider</li>
+    </ol>
+
+    <div class="aide entree" style="animation-delay:2.45s"><strong>Besoin d'aide ?</strong> Rapprochez-vous de votre agence BNDE ou rendez-vous sur
+      <a href="https://www.bnde.sn" rel="noopener"><strong>www.bnde.sn</strong></a>.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="signature">Ensemble, entreprendre l'Avenir</div>
+  <div class="mentions">© BNDE – Banque Nationale pour le Développement Économique SA</div>
+</footer>
+
+<script>
+  // Écran d'ouverture
+  (function () {
+    var intro = document.getElementById('intro');
+    if (!document.documentElement.classList.contains('intro')) { intro.remove(); return; }
+    var fini = false;
+    function terminer() {
+      if (fini) return; fini = true;
+      var marque = intro.querySelector('.marque');
+      var logo = document.querySelector('header .logo');
+      logo.style.animation = 'none'; logo.style.transform = 'none'; logo.style.opacity = '0';
+      var a = marque.getBoundingClientRect(), b = logo.getBoundingClientRect();
+      var k = b.width / a.width;
+      var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+      var dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      intro.classList.add('sortie');
+      marque.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')';
+      setTimeout(function () { document.documentElement.classList.remove('intro'); }, 300);
+      setTimeout(function () { logo.style.opacity = '1'; intro.remove(); }, 1000);
+    }
+    setTimeout(terminer, 3900);
+    intro.addEventListener('click', terminer);
+  })();
+
+  // Badge recommandé selon le téléphone
+  (function () {
+    var ua = navigator.userAgent || '';
+    var android = /Android/i.test(ua);
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var conseil = document.getElementById('conseil');
+    if (android || ios) {
+      document.getElementById(android ? 'lienPlay' : 'lienApple').classList.add('recommande');
+      document.getElementById('badges').classList.add('attenue');
+      conseil.textContent = android ? 'Android détecté : touchez « Google Play ».' : 'iPhone détecté : touchez « App Store ».';
+    }
+  })();
+</script>
+</body>
+</html>
